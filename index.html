@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="North Star">
+<meta property="og:description" content="Get paid for your agency's old work records. Free 15-minute check.">
+<meta property="og:url" content="https://northstardata.io/">
+<title>North Star</title>
+<meta name="description" content="North Star helps agencies get paid by AI companies for their old messages, emails and project files. Free check, one buyer, client work left out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: split hero (offer left, sample data check right), then plain sections on thin rules, each with one drawing or diagram. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0a;
+  --panel:#111;
+  --line:rgba(255,255,255,.13);
+  --line-2:rgba(255,255,255,.28);
+  --fg:#f4f4f2;
+  --dim:rgba(244,244,242,.66);
+  --faint:rgba(244,244,242,.4);
+  --ok:#5ee9b5;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:var(--bg)}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+p{text-wrap:pretty}
+.src{font-family:var(--mono);font-size:.62em;vertical-align:super;color:var(--faint);text-decoration:none;margin-left:1px}
+.src:hover{color:var(--fg)}
+:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,10,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a.l{display:none;text-decoration:none;color:var(--dim);font-size:15px}
+.nav a.l:hover{color:var(--fg)}
+@media (min-width:860px){.nav a.l{display:inline}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;font:500 17px/1 var(--sans);text-decoration:none;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--fg)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--fg)}
+.btn.sm{height:38px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+header{z-index:20}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center;padding-top:96px;padding-bottom:96px}
+@media (max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:64px;padding-bottom:64px}}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}
+.hero .sub{margin-top:24px;max-width:520px;font-size:19px;color:var(--dim)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .note{margin-top:16px;font-size:15px;color:var(--faint)}
+
+/* hero line work */
+.hero .wrap{z-index:1}
+.hero .marks{position:absolute;inset:24px;pointer-events:none;z-index:0}
+.hero .marks i{position:absolute;width:14px;height:14px}
+.hero .marks i::before,.hero .marks i::after{content:"";position:absolute;background:rgba(244,244,242,.4)}
+.hero .marks i::before{left:6px;top:0;width:1px;height:14px}
+.hero .marks i::after{top:6px;left:0;width:14px;height:1px}
+.hero .marks i:nth-child(1){left:0;top:0}.hero .marks i:nth-child(2){right:0;top:0}.hero .marks i:nth-child(3){left:0;bottom:0}.hero .marks i:nth-child(4){right:0;bottom:0}
+.visual{position:relative}
+.visual .halo{position:absolute;left:50%;top:50%;width:760px;height:760px;margin:-380px 0 0 -380px;pointer-events:none;z-index:-1;overflow:visible}
+.visual .halo .spin{transform-origin:380px 380px;animation:turn 90s linear infinite}
+.visual .halo .spin.rev{animation-duration:140s;animation-direction:reverse}
+.visual .halo .orb{transform-origin:380px 380px;animation:turn 24s linear infinite}
+.visual .nstar{position:absolute;right:-18px;top:-58px;width:44px;height:44px;pointer-events:none}
+.visual .nstar::before{content:"";position:absolute;inset:-40px;background:radial-gradient(circle,rgba(244,244,242,.22),transparent 65%)}
+.visual .nstar svg{position:relative;width:44px;height:44px;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.check{position:relative;overflow:hidden}
+.check::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(94,233,181,.8),transparent);animation:scan 5s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
+@keyframes scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(420px);opacity:0}}
+@media (max-width:980px){.visual .halo{width:560px;height:560px;margin:-280px 0 0 -280px}.visual .nstar{right:8px}}
+@media (prefers-reduced-motion:reduce){.visual .halo .spin,.visual .halo .orb,.visual .nstar svg,.check::after{animation:none}.check::after{display:none}}
+/* sample data check */
+.check{border:1px solid var(--line-2);background:rgba(17,17,17,.92)}
+.check .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.check .top b{font-weight:600}
+.check .top span{font-size:13px;color:var(--faint)}
+.check .who{padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;color:var(--dim)}
+.check table{width:100%;border-collapse:collapse;font-size:14px}
+.check td{padding:9px 18px;border-bottom:1px solid var(--line);color:var(--dim)}
+.check td:nth-child(2){font-family:var(--mono);font-size:13px;color:var(--fg)}
+.check td:last-child{text-align:right;color:var(--ok);font-family:var(--mono);font-size:13px;white-space:nowrap}
+.check td.out{color:var(--fg)}
+.check .verdict{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--fg);color:var(--bg);font-weight:600;font-size:15px}
+
+/* numbers strip */
+.numbers .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.numbers .cell{padding:32px 28px 32px 0}
+.numbers .cell + .cell{border-left:1px solid var(--line);padding-left:28px}
+.numbers b{display:block;font-size:40px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.numbers span{display:block;margin-top:6px;font-size:15px;color:var(--dim);max-width:30ch}
+@media (max-width:760px){.numbers .wrap{grid-template-columns:1fr}.numbers .cell + .cell{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+.numbers{border-bottom:1px solid var(--line)}
+
+/* sections */
+section{padding:104px 0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){section{padding:72px 0}}
+h2{font-size:clamp(32px,4.4vw,52px);max-width:20ch}
+.intro{margin-top:18px;max-width:60ch;font-size:19px;color:var(--dim)}
+
+/* why columns with drawings */
+.cols{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+@media (max-width:900px){.cols{grid-template-columns:1fr;gap:56px}}
+.col{border-left:1px solid var(--line-2);padding:0 8px 0 24px}
+.col .art{height:150px;display:flex;align-items:center;margin-bottom:28px}
+.col .art svg{width:150px;height:150px}
+.col h3{font-size:22px;letter-spacing:-.02em}
+.col p{margin-top:10px;font-size:16px;color:var(--dim)}
+
+/* example: thread + chain */
+.example{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:900px){.example{grid-template-columns:1fr}}
+.stage{position:relative;padding-top:24px}
+.thread{border:1px solid var(--line-2);background:var(--panel)}
+.thread .bar{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.thread .bar b{font-weight:600}
+.thread .bar span{color:var(--faint);font-size:13px}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 18px}
+.av{width:34px;height:34px;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.msg .who{font-size:14px;font-weight:600}
+.msg .who span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--faint);margin-left:8px}
+.msg p{font-size:15px;color:var(--dim)}
+.tag{position:absolute;right:-6px;top:0;width:210px;transform:rotate(4deg);transform-origin:50% 0;animation:swing 2.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes swing{0%{transform:rotate(14deg)}100%{transform:rotate(4deg)}}
+.tag .card{position:relative;background:var(--fg);color:var(--bg);padding:24px 16px 14px;clip-path:polygon(14% 0,86% 0,100% 12%,100% 100%,0 100%,0 12%)}
+.tag .card::before{content:"";position:absolute;left:50%;top:8px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--bg)}
+.tag .price{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.tag p{margin-top:6px;font-size:12px;line-height:1.35}
+@media (max-width:600px){.tag{position:relative;right:auto;margin:0 0 14px auto;animation:none}.stage{padding-top:0}}
+
+.chain{list-style:none;border-left:1px solid var(--line-2);margin-left:5px}
+.chain li{position:relative;padding:0 0 26px 26px}
+.chain li:last-child{padding-bottom:0}
+.chain li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;background:var(--bg);border:1px solid var(--fg)}
+.chain li:last-child::before{background:var(--fg)}
+.chain b{font-weight:600}
+.chain span{display:block;font-size:15px;color:var(--dim)}
+.chain-note{margin-top:28px;font-size:15px;color:var(--faint);max-width:48ch}
+
+.objs{display:grid;gap:0;border-top:1px solid var(--line)}
+.obj{padding:22px 0;border-bottom:1px solid var(--line)}
+.obj h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.obj p{margin-top:8px;font-size:16px;color:var(--dim)}
+.example{margin-top:56px}
+/* background line work */
+section{position:relative;overflow:hidden}
+section > .wrap{position:relative;z-index:1}
+.deco{position:absolute;pointer-events:none;z-index:0}
+.deco.sq{width:560px;height:560px;right:-160px;top:-120px;opacity:.85;animation:turn 160s linear infinite}
+.deco.sq.left{right:auto;left:-200px;top:auto;bottom:-220px;animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.deco.grid{inset:0;background-image:linear-gradient(rgba(244,244,242,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,244,242,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 30% 50%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 50%,#000 10%,transparent 70%)}
+.deco.star{width:420px;height:420px;right:-60px;bottom:-90px;opacity:.85}
+.deco.marks{inset:40px 20px;border:0}
+.deco.marks i{position:absolute;width:14px;height:14px}
+.deco.marks i::before,.deco.marks i::after{content:"";position:absolute;background:rgba(244,244,242,.35)}
+.deco.marks i::before{left:6px;top:0;width:1px;height:14px}
+.deco.marks i::after{top:6px;left:0;width:14px;height:1px}
+.deco.marks i:nth-child(1){left:0;top:0}.deco.marks i:nth-child(2){right:0;top:0}.deco.marks i:nth-child(3){left:0;bottom:0}.deco.marks i:nth-child(4){right:0;bottom:0}
+.deco.orbit{width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;opacity:1}
+@media (max-width:760px){.deco.sq{width:360px;height:360px;right:-160px}.deco.star{width:260px;height:260px}.deco.orbit{width:600px;height:600px;margin:-300px 0 0 -300px}}
+@media (prefers-reduced-motion:reduce){.deco.sq{animation:none}}
+/* steps */
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);background:var(--panel);padding:22px;display:flex;flex-direction:column;min-height:220px}
+.step .n{font-family:var(--mono);font-size:14px;color:var(--faint)}
+.step h3{margin-top:auto;padding-top:40px;font-size:24px;letter-spacing:-.02em}
+.step p{margin-top:8px;font-size:15px;color:var(--dim)}
+.timeline{margin-top:16px;border:1px solid var(--line);padding:16px 22px;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15px;color:var(--dim)}
+.timeline b{color:var(--fg);font-weight:600}
+
+/* qualify */
+.qual{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.qual{grid-template-columns:1fr}}
+.qbox{border:1px solid var(--line)}
+.qbox h3{padding:18px 22px;border-bottom:1px solid var(--line);font-size:20px;letter-spacing:-.02em}
+.qbox ul{list-style:none}
+.qbox li{display:flex;gap:14px;padding:13px 22px;border-bottom:1px solid var(--line);font-size:16px}
+.qbox li:last-child{border-bottom:0}
+.qbox li::before{content:"";flex:0 0 10px;height:10px;margin-top:7px;border:1px solid var(--ok);background:rgba(94,233,181,.2)}
+.qbox.no li{color:var(--dim)}
+.qbox.no li::before{border-color:var(--faint);background:none}
+
+/* cases */
+.cards{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--panel);padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:200px;transition:border-color .2s}
+.card:hover{border-color:var(--line-2)}
+.card b{font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.card p{font-size:15px;color:var(--dim)}
+.card small{margin-top:auto;font-size:13px;color:var(--faint)}
+
+/* faq */
+.faq{margin-top:48px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:19px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:0 0 20px;height:20px;border:1px solid var(--line-2);position:relative;margin-top:3px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1px;background:var(--fg);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.faq details[open] summary i::after{transform:translate(-50%,-50%)}
+.faq .a{padding:0 0 22px;max-width:64ch;color:var(--dim)}
+
+/* close */
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start}
+@media (max-width:900px){.close{grid-template-columns:1fr}}
+.close ul{margin-top:24px;list-style:none;display:grid;gap:10px;color:var(--dim)}
+.close li::before{content:"";display:inline-block;width:8px;height:8px;border:1px solid var(--fg);margin-right:12px;vertical-align:1px}
+.close .sig{margin-top:28px;font-size:15px;color:var(--faint)}
+form{border:1px solid var(--line-2);padding:28px;display:grid;gap:16px;background:var(--panel)}
+label{display:grid;gap:7px;font-size:14px;color:var(--dim)}
+input,select{height:48px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--fg);font:16px var(--sans);padding:0 14px;outline:none}
+input:focus,select:focus{border-color:var(--fg)}
+form .btn{width:100%;margin-top:4px}
+form small{font-size:13px;color:var(--faint)}
+.sent{border:1px solid var(--line-2);padding:12px;font-size:14px}
+
+.mailbox{border:1px solid var(--line-2);padding:28px;display:grid;gap:18px;background:var(--panel)}
+.mailbox p{color:var(--dim)}
+.mailbox .addr{font-family:var(--mono);font-size:15px;color:var(--fg);user-select:all}
+/* footer */
+footer{padding:56px 0 48px}
+footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer .top p{color:var(--faint);font-size:14px}
+.sources{margin-top:36px;display:grid;gap:6px;font-size:13px;color:var(--faint);list-style:none;counter-reset:s}
+.sources li{counter-increment:s;display:flex;gap:10px}
+.sources li::before{content:counter(s);font-family:var(--mono);min-width:16px}
+.sources a{text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.draft{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;font-size:12px;color:var(--dim);border:1px dashed var(--line-2);background:var(--bg);padding:6px 10px}
+
+@media (prefers-reduced-motion:reduce){.tag{animation:none}html{scroll-behavior:auto}svg animate,svg animateTransform{display:none}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <rect x="0.5" y="0.5" width="39" height="39" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+    <line x1="20" y1="1" x2="20" y2="39" stroke="currentColor" stroke-opacity=".18"/>
+    <line x1="1" y1="22" x2="39" y2="22" stroke="currentColor" stroke-opacity=".18"/>
+    <path d="M20 4 L22.2 19.8 L31 22 L22.2 24.2 L20 33 L17.8 24.2 L9 22 L17.8 19.8 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>North Star</a>
+    <div class="nav">
+      <a class="l" href="#benefits">Why license</a>
+      <a class="l" href="#how">How it works</a>
+      <a class="l" href="#qualify">Who qualifies</a>
+      <a class="l" href="#faq">Questions</a>
+      <a class="btn sm" href="#check">Book a free call</a>
+    </div>
+  </div>
+</header>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="top">
+  <div class="hero">
+    <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div>
+        <h1>Get paid for your agency's old work records</h1>
+        <p class="sub">AI companies are paying $100K to $500K for a qualifying company's old messages, emails and project files.<a class="src" href="#s1">1</a> We check if your agency qualifies and introduce you to a buyer.</p>
+        <div class="cta">
+          <a class="btn" href="#check">Book a free 15-minute call</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+      </div>
+
+      <div class="visual">
+        <svg class="halo" viewBox="0 0 760 760" fill="none" stroke="#f4f4f2" aria-hidden="true">
+          <line x1="380" y1="0" x2="380" y2="760" stroke-opacity=".08"/>
+          <line x1="0" y1="380" x2="760" y2="380" stroke-opacity=".08"/>
+          <circle cx="380" cy="380" r="250" stroke-opacity=".1"/>
+          <circle cx="380" cy="380" r="330" stroke-opacity=".08" stroke-dasharray="2 7"/>
+          <circle cx="380" cy="380" r="375" stroke-opacity=".05"/>
+          <g class="spin"><rect x="155" y="155" width="450" height="450" stroke-opacity=".1" transform="rotate(45 380 380)"/></g>
+          <g class="spin rev"><rect x="110" y="110" width="540" height="540" stroke-opacity=".07"/></g>
+          <g class="orb"><rect x="376" y="46" width="8" height="8" fill="#f4f4f2" fill-opacity=".7" stroke="none"/></g>
+          <g class="orb" style="animation-duration:38s;animation-direction:reverse"><rect x="627" y="377" width="6" height="6" fill="#f4f4f2" fill-opacity=".45" stroke="none"/></g>
+        </svg>
+        <div class="nstar" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2 L22.4 17.6 L34 20 L22.4 22.4 L20 38 L17.6 22.4 L6 20 L17.6 17.6 Z" fill="#f4f4f2"/></svg></div>
+        <div class="check" aria-label="Example eligibility check">
+        <div class="top"><b>Eligibility check</b><span>Example</span></div>
+        <div class="who">64-person creative agency, London</div>
+        <table>
+          <tr><td>Full-time staff</td><td>64</td><td>30+ ✓</td></tr>
+          <tr><td>Slack</td><td>since 2019</td><td>3+ years ✓</td></tr>
+          <tr><td>Google Workspace (email, docs)</td><td>since 2018</td><td>3+ years ✓</td></tr>
+          <tr><td>HubSpot (CRM)</td><td>since 2020</td><td>3+ years ✓</td></tr>
+          <tr><td>Asana (projects)</td><td>since 2019</td><td>3+ years ✓</td></tr>
+          <tr><td>Changed main tools recently</td><td>no</td><td>✓</td></tr>
+          <tr><td>Client work</td><td>left out</td><td class="out">Excluded</td></tr>
+        </table>
+        <div class="verdict"><span>Qualifies</span><span>Introduce to 1 buyer →</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="numbers">
+    <div class="wrap">
+      <div class="cell"><b>$1B</b><span>committed by micro1 to buying company data over 12 months<a class="src" href="#s2">2</a></span></div>
+      <div class="cell"><b>$50M+</b><span>paid to companies by Mercor for their data in 2026<a class="src" href="#s3">3</a></span></div>
+      <div class="cell"><b>$10M</b><span>paid by Google for Spirit Airlines' old emails and chats<a class="src" href="#s4">4</a></span></div>
+    </div>
+  </div>
+
+  <section id="benefits">
+    <svg class="deco sq" viewBox="0 0 400 400" fill="none" stroke="#f4f4f2" aria-hidden="true"><g transform="rotate(45 200 200)"><rect x="140" y="140" width="120" height="120" stroke-opacity=".22"/><rect x="105" y="105" width="190" height="190" stroke-opacity=".15"/><rect x="65" y="65" width="270" height="270" stroke-opacity=".1"/><rect x="20" y="20" width="360" height="360" stroke-opacity=".06"/></g><line x1="200" y1="0" x2="200" y2="400" stroke-opacity=".08"/><line x1="0" y1="200" x2="400" y2="200" stroke-opacity=".08"/><path d="M200 182 L202 198 L212 200 L202 202 L200 214 L198 202 L188 200 L198 198 Z" fill="#f4f4f2" fill-opacity=".5" stroke="none"/></svg>
+    <div class="wrap">
+      <h2>Why license your data</h2>
+      <p class="intro">Your agency already has years of emails, chats and project files sitting unused. You can earn from them without changing anything about how you work.</p>
+      <div class="cols">
+        <div class="col">
+          <div class="art">
+            <svg viewBox="0 0 150 150" fill="none" stroke="#f4f4f2" aria-hidden="true">
+              <rect x="15" y="15" width="120" height="120" stroke-opacity=".25"/>
+              <g stroke-opacity=".7"><line x1="15" y1="45" x2="135" y2="45"/><line x1="15" y1="75" x2="135" y2="75"/><line x1="15" y1="105" x2="135" y2="105"/><line x1="45" y1="15" x2="45" y2="135"/><line x1="75" y1="15" x2="75" y2="135"/><line x1="105" y1="15" x2="105" y2="135"/></g>
+              <rect x="105" y="105" width="30" height="30" fill="#f4f4f2" fill-opacity=".9"><animate attributeName="fill-opacity" values=".9;.2;.9" dur="3s" repeatCount="indefinite"/></rect>
+            </svg>
+          </div>
+          <h3>A payment for records you already have</h3>
+          <p>Buyers publish offers of $100K to $500K for qualifying companies, and more for larger ones.<a class="src" href="#s1">1</a> You don't create anything new.</p>
+        </div>
+        <div class="col">
+          <div class="art">
+            <svg viewBox="0 0 150 150" fill="none" stroke="#f4f4f2" aria-hidden="true">
+              <rect x="10" y="62" width="26" height="26" stroke-opacity=".8"/><rect x="62" y="20" width="26" height="26" stroke-opacity=".8"/><rect x="62" y="104" width="26" height="26" stroke-opacity=".8"/><rect x="114" y="62" width="26" height="26" fill="#f4f4f2"/>
+              <path d="M36 75 H50 V33 H62 M88 33 H100 V75 H114 M36 75 H50 V117 H62 M88 117 H100 V75" stroke-opacity=".5" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+            </svg>
+          </div>
+          <h3>Very little work for you</h3>
+          <p>We find the buyer and run the process. The buyer's team handles the export and the cleaning. You take a few calls, approve what's included and sign.</p>
+        </div>
+        <div class="col">
+          <div class="art">
+            <svg viewBox="0 0 150 150" fill="none" stroke="#f4f4f2" aria-hidden="true">
+              <rect x="20" y="20" width="110" height="110" stroke-opacity=".25"/>
+              <rect x="20" y="100" width="30" height="30" stroke-opacity=".8"/>
+              <rect x="20" y="40" width="90" height="90" stroke-opacity=".8" stroke-dasharray="3 5"/>
+              <text x="56" y="122" fill="#f4f4f2" stroke="none" font-family="Geist Mono, monospace" font-size="10" fill-opacity=".5">1x</text>
+              <text x="92" y="58" fill="#f4f4f2" stroke="none" font-family="Geist Mono, monospace" font-size="10">4x</text>
+            </svg>
+          </div>
+          <h3>No cost and no commitment</h3>
+          <p>The buyer pays our fee, not you. If you don't like the offer, you say no and walk away. You keep ownership of your data either way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concerns">
+    <div class="deco grid" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2>Your concerns, answered</h2>
+      <div class="example">
+        <div class="stage">
+          <div class="tag">
+            <div class="card">
+              <div class="price">$100K–500K</div>
+              <p>What one buyer publishes for a qualifying company's records<a class="src" href="#s1" style="color:inherit">1</a></p>
+            </div>
+          </div>
+          <div class="thread" aria-label="Example Slack thread with names removed">
+            <div class="bar"><b># new-business</b><span>What a buyer sees: names replaced with ID numbers</span></div>
+            <div class="msg"><div class="av">214</div><div><p class="who">Employee 214<span>09:40</span></p><p>New brief in. Who wants to lead it?</p></div></div>
+            <div class="msg"><div class="av">088</div><div><p class="who">Employee 088<span>09:52</span></p><p>I'll take it. I need two creatives by Wednesday.</p></div></div>
+            <div class="msg"><div class="av">301</div><div><p class="who">Employee 301<span>Tue 16:10</span></p><p>Deck v3 is in the folder. I think route B is stronger.</p></div></div>
+            <div class="msg"><div class="av">214</div><div><p class="who">Employee 214<span>Tue 16:31</span></p><p>Agreed, going with B. Pitch is Thursday at 10.</p></div></div>
+          </div>
+        </div>
+        <div class="objs">
+          <div class="obj"><h3>"Will my team's names and messages be exposed?"</h3><p>No. Specialists remove names, email addresses and other personal details and replace them with ID numbers before the data is used, like the example here.</p></div>
+          <div class="obj"><h3>"Will my clients' work end up in an AI?"</h3><p>No. Client work is left out by default. You choose exactly which channels, folders and tools are included.</p></div>
+          <div class="obj"><h3>"Will this take up my team's time?"</h3><p>No. Your team doesn't need to prepare anything. We deal with the buyer, and the buyer's team does the technical work.</p></div>
+          <div class="obj"><h3>"What if the offer is too low?"</h3><p>Then you turn it down. Nothing is agreed until you sign, and it costs you nothing to find out.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="deco marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Free call</h3><p>In 15 minutes we check your team size and how long you've used each tool. If you don't qualify, we tell you on the call.</p></div>
+        <div class="step"><span class="n">2</span><h3>Introduction</h3><p>Once you agree in writing, we introduce you to one buyer that fits. Data shown to many buyers sells for less.<a class="src" href="#s7">7</a></p></div>
+        <div class="step"><span class="n">3</span><h3>Offer</h3><p>The buyer's specialists remove names and personal details, review a sample and make you an offer. You approve what's included.</p></div>
+        <div class="step"><span class="n">4</span><h3>Payment</h3><p>The buyer pays you once the data is delivered. They pay our fee separately, so it costs you nothing.</p></div>
+      </div>
+      <div class="timeline">
+        <span><b>15 minutes</b> for the first call</span>
+        <span><b>60 to 90 days</b> to agree a deal<a class="src" href="#s8">8</a></span>
+        <span><b>30 to 60 days</b> after delivery to get paid<a class="src" href="#s8">8</a></span>
+        <span><b>£0</b> cost to you</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="qualify">
+    <svg class="deco orbit" viewBox="0 0 900 900" fill="none" stroke="#f4f4f2" aria-hidden="true"><circle cx="450" cy="450" r="160" stroke-opacity=".08"/><circle cx="450" cy="450" r="280" stroke-opacity=".06" stroke-dasharray="2 8"/><circle cx="450" cy="450" r="420" stroke-opacity=".05"/><rect x="446" y="26" width="8" height="8" fill="#f4f4f2" fill-opacity=".35" stroke="none"/><rect x="726" y="446" width="6" height="6" fill="#f4f4f2" fill-opacity=".25" stroke="none"/></svg>
+    <div class="wrap">
+      <h2>Who qualifies</h2>
+      <p class="intro">Buyers turn down most small companies. This is what they ask for.</p>
+      <div class="qual">
+        <div class="qbox">
+          <h3>Good fit</h3>
+          <ul>
+            <li>30 or more full-time staff (50+ is better)</li>
+            <li>3 or more years on the same main tools: email, Slack or Teams, a CRM, a project tool</li>
+            <li>Most work is written down, not done over the phone</li>
+            <li>English-speaking team in the UK or US</li>
+          </ul>
+        </div>
+        <div class="qbox no">
+          <h3>Probably not a fit yet</h3>
+          <ul>
+            <li>Fewer than 30 staff</li>
+            <li>Work mostly happens on WhatsApp or phone calls</li>
+            <li>You changed your main tools in the last 3 years</li>
+            <li>You handle health, finance or legal client records</li>
+            <li>You plan to sell the agency within 2 years (talk to us first)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <svg class="deco star" viewBox="0 0 40 40" fill="none" stroke="#f4f4f2" stroke-width=".08" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" stroke-opacity=".2"/><line x1="20" y1="0" x2="20" y2="40" stroke-opacity=".12"/><line x1="0" y1="22" x2="40" y2="22" stroke-opacity=".12"/><path d="M20 4 L22.2 19.8 L31 22 L22.2 24.2 L20 33 L17.8 24.2 L9 22 L17.8 19.8 Z" stroke-opacity=".35"/></svg>
+    <div class="wrap">
+      <h2>Companies that have already been paid</h2>
+      <p class="intro">All of these are public. Click a card to read the source.</p>
+      <div class="cards">
+        <a class="card" href="https://www.wired.com/story/ai-companies-really-really-want-to-buy-your-work-files-and-emails/" target="_blank" rel="noopener"><b>$10M</b><p>Spirit Airlines sold its old emails, Teams messages and files to Google after going bankrupt.</p><small>WIRED ↗</small></a>
+        <a class="card" href="https://www.businessinsider.com/micro1-invests-license-data-ai-model-development-2026-10" target="_blank" rel="noopener"><b>VanHack</b><p>A recruiting company licensed its Google, Confluence, Slack and CRM data to micro1. The CEO said he "didn't believe it."</p><small>Business Insider ↗</small></a>
+        <a class="card" href="https://www.technologyreview.com/2026/10/13/1145755/ai-labs-buying-data-from-dead-startups-to-train-models/" target="_blank" rel="noopener"><b>~$25K</b><p>A startup that shut down sold its code to an AI company.</p><small>MIT Technology Review ↗</small></a>
+        <a class="card" href="https://www.micro1.ai/data-partnerships" target="_blank" rel="noopener"><b>$100K–$3M+</b><p>micro1's published range per company, depending on size.</p><small>micro1 ↗</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="deco marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Is client work included?<i></i></summary><div class="a">No. Client work is left out by default. You choose which channels, folders and tools are included.</div></details>
+        <details><summary>What does it cost?<i></i></summary><div class="a">Nothing. The buyer pays you for the data and pays us a referral fee. We tell you our fee in writing before you sign anything.</div></details>
+        <details><summary>How much could we get paid?<i></i></summary><div class="a">micro1 publishes $100K to $500K for a qualifying company and more for larger ones.<a class="src" href="#s1">1</a> Mercor's payouts range from $10K to $1.5M depending on the business.<a class="src" href="#s3">3</a> You get a real number once a buyer has seen a sample.</div></details>
+        <details><summary>Do we lose ownership of our data?<i></i></summary><div class="a">No. The buyer gets a licence to use a copy. You keep the original and you still own it.</div></details>
+        <details><summary>Do you see our data?<i></i></summary><div class="a">No. We never handle or store your data. The buyer's specialists clean it under a contract with you.</div></details>
+        <details><summary>Is it legal?<i></i></summary><div class="a">Yes, if it's done properly. Under UK GDPR you'll usually need to update your staff privacy notice and write a short risk assessment. We'll point you to a solicitor for this. We are not lawyers.</div></details>
+        <details><summary>Will the buyer want exclusive rights?<i></i></summary><div class="a">Usually, yes. About two years is normal. Don't agree to exclusivity with no end date.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="check">
+    <svg class="deco sq left" viewBox="0 0 400 400" fill="none" stroke="#f4f4f2" aria-hidden="true"><g transform="rotate(45 200 200)"><rect x="140" y="140" width="120" height="120" stroke-opacity=".22"/><rect x="105" y="105" width="190" height="190" stroke-opacity=".15"/><rect x="65" y="65" width="270" height="270" stroke-opacity=".1"/><rect x="20" y="20" width="360" height="360" stroke-opacity=".06"/></g><line x1="200" y1="0" x2="200" y2="400" stroke-opacity=".08"/><line x1="0" y1="200" x2="400" y2="200" stroke-opacity=".08"/><path d="M200 182 L202 198 L212 200 L202 202 L200 214 L198 202 L188 200 L198 198 Z" fill="#f4f4f2" fill-opacity=".5" stroke="none"/></svg>
+    <div class="wrap close">
+      <div>
+        <h2>Book a free 15-minute call</h2>
+        <ul>
+          <li>We tell you if your agency qualifies</li>
+          <li>No data is shared on the call</li>
+          <li>No cost to you, now or later</li>
+        </ul>
+        <p class="sig">North Star is run by Mouneil, Alex and Dan.</p>
+      </div>
+      <div class="mailbox">
+        <p>Email us with your agency name and team size, and we'll reply with times for a call.</p>
+        <a class="btn" href="mailto:mouneil@northstardata.io?subject=Free%20call%20for%20my%20agency">Email to book a call</a>
+        <p class="addr">mouneil@northstardata.io</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>North Star</a>
+      <p>An independent introducer. Not legal advice. No price is guaranteed.</p>
+    </div>
+    <ol class="sources">
+      <li id="s1"><span>micro1, <a href="https://www.micro1.ai/data-partnerships" target="_blank" rel="noopener">data partnerships page</a></span></li>
+      <li id="s2"><span>micro1, <a href="https://www.micro1.ai/blog/micro1-commits-1b-to-enterprise-data-acquisition" target="_blank" rel="noopener">$1B enterprise data commitment</a>, Oct 2026</span></li>
+      <li id="s3"><span>Regulr, <a href="https://regulr.ai/data-licensing/buyers/mercor" target="_blank" rel="noopener">summary of Mercor's data programme</a></span></li>
+      <li id="s4"><span>WIRED, <a href="https://www.wired.com/story/ai-companies-really-really-want-to-buy-your-work-files-and-emails/" target="_blank" rel="noopener">AI companies really, really want to buy your work files and emails</a>, Nov 2026</span></li>
+      <li id="s5"><span>Business Insider, <a href="https://www.businessinsider.com/ai-training-employee-data-emails-slack-dms-2026-10" target="_blank" rel="noopener">AI labs are fueling a wild market for your emails and Slack DMs</a>, Oct 2026</span></li>
+      <li id="s6"><span>NGMI Podcast, <a href="https://podcasts.apple.com/us/podcast/he-sold-a-%2435m-company-now-openai-pays-him-for/id1895066904?i=1000796719554" target="_blank" rel="noopener">interview with Ryan Lock (Polyshares)</a></span></li>
+      <li id="s7"><span>Korra (@GotDataa), <a href="https://x.com/GotDataa/status/2115822218911351061" target="_blank" rel="noopener">post on X</a>, 29 Oct 2026</span></li>
+      <li id="s8"><span>Kevin Huang, <a href="https://x.com/kevinzhuang10/status/2123237468107596047" target="_blank" rel="noopener">So, how does one sell data to AI labs?</a>, 19 Nov 2026</span></li>
+    </ol>
+  </div>
+</footer>
+
+<script>
+(function(){
+  
+
+  // hero background: drifting points joined by thin lines
+  var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,pts=[],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var d=Math.min(window.devicePixelRatio||1,2);W=c.offsetWidth;H=c.offsetHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    pts=[];var n=Math.round(W*H/28000);for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.1,vy:(Math.random()-.5)*.1});}
+  function draw(){
+    x.clearRect(0,0,W,H);var i,j,dx,dy,d;
+    for(i=0;i<pts.length;i++){var p=pts[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}}
+    x.lineWidth=.6;
+    for(i=0;i<pts.length;i++)for(j=i+1;j<pts.length;j++){dx=pts[i].x-pts[j].x;dy=pts[i].y-pts[j].y;d=dx*dx+dy*dy;if(d<12000){x.strokeStyle='rgba(244,244,242,'+(.1*(1-d/12000))+')';x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);x.stroke();}}
+    x.fillStyle='rgba(244,244,242,.5)';for(i=0;i<pts.length;i++)x.fillRect(pts[i].x-.5,pts[i].y-.5,1,1);
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  size();window.addEventListener('resize',function(){size();if(reduce)draw();});
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>
